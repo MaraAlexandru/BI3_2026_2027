@@ -3,8 +3,18 @@
   Reception edits the same reservation array created by the public form.
 */
 
+const sessionKey = "wt-bi3-linden-hotel-staff";
+
+// Check the classroom flag when navigation opens the reception view.
+function canOpenDashboard() {
+  try {
+    return sessionStorage.getItem(sessionKey) === "yes";
+  } catch {
+    return false;
+  }
+}
+
 $(function () {
-  const sessionKey = "wt-bi3-linden-hotel-staff";
   const $login = $("#loginForm");
 
   if ($login.length) {
@@ -35,26 +45,14 @@ $(function () {
 
       try {
         sessionStorage.setItem(sessionKey, "yes");
-        window.location.href = "admin-dashboard.html";
+        window.location.hash = "dashboard";
       } catch {
         $error.text("This browser could not start the demo session.").prop("hidden", false);
       }
     });
-    return;
   }
 
-  // This classroom session flag keeps the workflow visible during the demonstration.
-  try {
-    if (sessionStorage.getItem(sessionKey) !== "yes") {
-      window.location.replace("admin-login.html");
-      return;
-    }
-  } catch {
-    window.location.replace("admin-login.html");
-    return;
-  }
-
-  const form = document.getElementById("bookingForm");
+  const form = document.getElementById("adminBookingForm");
   const rowTemplate = document.getElementById("bookingRowTemplate");
   const $rows = $("#bookingRows");
   const $search = $("#searchInput");
@@ -248,7 +246,7 @@ $(function () {
   $("#importCsv").on("click", importCsv);
   $("#signOut").on("click", function () {
     sessionStorage.removeItem(sessionKey);
-    window.location.replace("admin-login.html");
+    window.location.replace("#login");
   });
 
   // The storage event runs in other tabs from the same origin.
@@ -256,5 +254,7 @@ $(function () {
     if (event.storageArea === localStorage && (event.key === bookingStorageKey || event.key === null)) reloadRegister();
   });
 
-  reloadRegister();
+  document.addEventListener("hotel:view", function (event) {
+    if (event.detail === "dashboard") reloadRegister();
+  });
 });

@@ -4,7 +4,7 @@
 */
 
 $(function () {
-  const form = document.getElementById("bookingForm");
+  const form = document.getElementById("publicBookingForm");
   const $rooms = $("#roomCards");
 
   if (form) {
@@ -23,12 +23,15 @@ $(function () {
   // TODO (Step 4): Clone #roomCardTemplate for each room and fill the fields as text.
   function renderRooms(rooms) {}
 
-  // TODO (Step 4): Request data/rooms.json with $.getJSON().
-  // Render the results on success and give feedback on failure.
+  // TODO (Step 4): Read the JSON text inside #roomData and use JSON.parse().
+  // Render the rooms on success and show a useful message in catch.
+  // Optional: if hosted over HTTP, read data/rooms.json with $.getJSON().
   function loadRooms() {
     $("#roomFeedback").text("Complete Step 4 to load the room list.");
   }
 
   $("#reloadRooms").on("click", loadRooms);
-  loadRooms();
+  document.addEventListener("hotel:view", function (event) {
+    if (event.detail === "rooms") loadRooms();
+  });
 });

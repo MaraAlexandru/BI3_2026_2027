@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>Hotel website and reservations | Hotel Booking Lab</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="starter/vendor/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-body-tertiary">
   <header class="bg-dark text-white">
@@ -20,25 +20,25 @@
         <section class="mb-4" aria-labelledby="demo">
           <h2 class="h4" id="demo">Part A · Demonstrate Linden Hotel</h2>
           <p>Walk from the hotel website to the reception dashboard. Follow the reservation ID from the public form to the saved register and the dashboard.</p>
-          <p><a class="btn btn-primary" href="demo/index.html">Open Linden Hotel</a> <a class="btn btn-outline-secondary" href="demo/admin/admin-login.html">Open reception sign-in</a></p>
+          <p><a class="btn btn-primary" href="demo/index.html">Open Linden Hotel</a> <a class="btn btn-outline-secondary" href="demo/index.html#login">Open reception sign-in</a></p>
           <p>Username <code>reception</code>. Password <code>demo123</code>. <strong>Fill demo credentials</strong> fills the two fields. Use <strong>Sign in</strong> to continue.</p>
-          <p>Serve the folder through localhost. Use fictitious guest details. The register lives in one browser profile and origin, and the staff flag lasts for the browser tab session.</p>
+          <p>Open the extracted <code>demo/index.html</code> directly in the browser. Use fictitious guest details. Home, Rooms, Reservations and Reception are views of this file, so stay in the same extracted folder when testing persistence.</p>
         </section>
 
         <section class="mb-4" aria-labelledby="walkthrough">
           <h2 class="h4" id="walkthrough">Demonstration sequence, about 35 minutes</h2>
           <ol>
-            <li><strong>Public pages and AJAX, 5 minutes.</strong> Open Home, About and Rooms. Reload the room catalogue and inspect <code>data/rooms.json</code> in DevTools Network. Block and unblock that request to show the error and recovery.</li>
+            <li><strong>Public views and JSON, 5 minutes.</strong> Open Home, About and Rooms. In the HTML, find the JSON block named <code>roomData</code>. Show how <code>JSON.parse()</code> turns that text into the array used to build the room cards.</li>
             <li><strong>Public reservation, 8 minutes.</strong> Choose Double Room, then enter three guests or choose a check-out before check-in. Correct the fields and submit. Inspect the JSON array at <code>wt-bi3-linden-hotel-reservations</code> under Application → Local Storage. Point out <code>Pending</code> and the generated ID.</li>
             <li><strong>Sign-in and reception, 12 minutes.</strong> Try a wrong password, then sign in. Find the new guest, edit the reservation and set it to <code>Confirmed</code>. Reload and compare the ID again. Try the combined search and status filter. Explain why the three counts use all records.</li>
             <li><strong>CSV and deletion, 10 minutes.</strong> Export the register to the textarea. Paste the <a href="demo/data/sample-bookings.csv" download>practice CSV</a> and import it. Expect two imported rows and one skipped row. Cancel a deletion before confirming it. Sign out and sign back in to show that ending the staff session leaves the reservations in localStorage.</li>
           </ol>
-          <p>For a two-tab example, keep the dashboard open and send a second request from the public site in another tab. The <code>storage</code> event refreshes reception as soon as the second tab saves.</p>
+          <p>Use the navigation to move from Reservations to Reception. Point to <code>index.html</code> in the address bar and show that only the part after <code>#</code> changes. If you later host the demo on a static HTTP site, Rooms can also demonstrate <code>$.getJSON()</code> loading <code>data/rooms.json</code>.</p>
         </section>
 
         <section class="mb-4" aria-labelledby="practice">
           <h2 class="h4" id="practice">Part B · Students build Cedar House Hotel</h2>
-          <p>The starter has four public Bootstrap pages, the two reception screens and short comments in all JavaScript files. Students write the shared booking logic, then link it to the public form and the dashboard.</p>
+          <p>The starter has four public Bootstrap views and two reception screens, with short comments in the JavaScript files. Students write the shared booking logic, then link it to the public form and the dashboard.</p>
           <p><a class="btn btn-success" href="student_implementation_guide.html">Open the student guide</a> <a class="btn btn-outline-secondary" href="starter/index.html">Open the starter hotel</a></p>
           <p><a href="classroom_assignment.md">Open the Classroom assignment</a></p>
         </section>

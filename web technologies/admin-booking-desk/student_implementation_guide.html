@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>Student Implementation Guide | Hotel Booking Lab</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="starter/vendor/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-body-tertiary">
   <header class="bg-dark text-white">
@@ -19,10 +19,10 @@
       <div class="col-lg-9">
         <section class="mb-4" aria-labelledby="start">
           <h2 class="h4" id="start">Start here</h2>
-          <p>Cedar House Hotel has four public pages and a reception area. After a guest sends a request, reception should see the same reservation as <code>Pending</code>. Staff can then confirm, edit or cancel it.</p>
-          <p>Keep the starter folder structure and serve it through <code>localhost</code>. Use the exact same host and port for both areas. Open <strong>Console</strong>, <strong>Network</strong> and <strong>Application → Local Storage</strong> in DevTools. Enter fictitious guest data.</p>
-          <p><a class="btn btn-success" href="starter/index.html">Open the public starter</a> <a class="btn btn-outline-secondary" href="starter/admin/admin-dashboard.html">Open the dashboard starter</a></p>
-          <p>Personalise the hotel name and the presentation text. Keep the four public links, their current-page highlight and the staff sign-in link. Use the supplied Bootstrap layout and sample photographs or replace the photos with free images and meaningful alt text.</p>
+          <p>Cedar House Hotel has four public views and a reception area inside the same HTML file. After a guest sends a request, reception should see the same reservation as <code>Pending</code>. Staff can then confirm, edit or cancel it.</p>
+          <p>Extract the ZIP first. Open <code>starter/index.html</code> directly in Chrome or Edge. The folder contains local copies of Bootstrap and jQuery. In DevTools, use <strong>Console</strong> and <strong>Application → Local Storage</strong>. Enter fictitious guest data.</p>
+          <p><a class="btn btn-success" href="starter/index.html">Open the public starter</a> <a class="btn btn-outline-secondary" href="starter/index.html#dashboard">Open the dashboard starter</a></p>
+          <p>Personalise the hotel name and the presentation text. Keep the navigation between the four public views and the two reception views. The supplied <code>navigation.js</code> switches views using links such as <code>#rooms</code>. Use the supplied Bootstrap layout and sample photographs or replace the photos with free images and meaningful alt text.</p>
         </section>
 
         <section class="mb-4" aria-labelledby="storage">
@@ -52,21 +52,22 @@
 
         <section class="mb-4" aria-labelledby="public-form">
           <h2 class="h4" id="public-form">3. Connect the public reservation form</h2>
-          <p>Open <code>reservations.html</code>. In <code>js/main.js</code>, keep <code>event.preventDefault()</code> and run the shared form and validation functions with status <code>Pending</code>. If validation fails, show a Bootstrap message in <code>#bookingFeedback</code>. Use jQuery to update the message.</p>
-          <p>Generate an ID with <code>crypto.randomUUID()</code> on localhost. Load the latest array, append the object and save it inside <code>try...catch</code>. Show success and reset the form after the write succeeds. Report a save or parsing error in the same feedback area.</p>
+          <p>Open Reservations from <code>starter/index.html</code>. In <code>js/main.js</code>, keep <code>event.preventDefault()</code> and run the shared form and validation functions with status <code>Pending</code>. If validation fails, show a Bootstrap message in <code>#bookingFeedback</code>. Use jQuery to update the message.</p>
+          <p>Generate an ID with <code>crypto.randomUUID()</code>. Load the latest array, append the object and save it inside <code>try...catch</code>. Show success and reset the form after the write succeeds. Report a save or parsing error in the same feedback area.</p>
           <p><strong>Check.</strong> Verify that the three invalid requests do not create rows. Submit one valid request, reload and inspect the JSON in DevTools. Check that the ID and <code>Pending</code> status are present.</p>
         </section>
 
         <section class="mb-4" aria-labelledby="ajax">
-          <h2 class="h4" id="ajax">4. Load the catalogue with jQuery AJAX</h2>
-          <p>Open <code>rooms.html</code>. Finish <code>loadRooms()</code> with <code>$.getJSON("data/rooms.json")</code>. Use <code>.done()</code> to render the rooms and <code>.fail()</code> to show an error in <code>#roomFeedback</code>. Call the function when Rooms opens and when the user clicks <strong>Reload room list</strong>.</p>
-          <p>In <code>renderRooms(rooms)</code>, clone <code>#roomCardTemplate</code> and fill the room name, description, capacity and rate as text. Clear the container first to avoid duplicate cards.</p>
-          <p><strong>Check.</strong> Inspect the JSON request in Network. Temporarily change its path to a missing file and check the error message. Restore the path and reload the catalogue.</p>
+          <h2 class="h4" id="ajax">4. Load the room catalogue from JSON</h2>
+          <p>Open Rooms. Inside <code>index.html</code>, find the <code>&lt;script type="application/json" id="roomData"&gt;</code> block. Read its <code>textContent</code> and call <code>JSON.parse()</code> inside <code>try...catch</code>. Check that the result is an array and show a useful message in <code>#roomFeedback</code> when it cannot be read.</p>
+          <p>In <code>renderRooms(rooms)</code>, clear the card container and clone <code>#roomCardTemplate</code> for each room. Add the name, description, capacity and rate as text. Use jQuery to update the page. The supplied click handler lets you try <strong>Reload room list</strong> after implementing the function.</p>
+          <p><strong>Check.</strong> Open the file directly and verify that four cards appear. Use Reload to check that the cards do not duplicate. Temporarily remove a comma in the JSON block to test the error message, then restore it.</p>
+          <p>If you later publish the site over HTTP, the same catalogue can be loaded with <code>$.getJSON("data/rooms.json")</code>. Direct file mode uses the embedded JSON.</p>
         </section>
 
         <section class="mb-4" aria-labelledby="table">
           <h2 class="h4" id="table">5. Display requests at reception</h2>
-          <p>Open the dashboard directly while implementing this step. Read the shared register in <code>reloadRegister()</code> and show a useful message in <code>#adminFeedback</code> if the data cannot be read. In <code>renderTable(visibleBookings)</code>, clone <code>#bookingRowTemplate</code> for every reservation, set <code>row.dataset.id</code> and fill each <code>data-field</code> cell as text. Clear the table body and hide the starter notice once rendering works.</p>
+          <p>Open Reception dashboard from the navigation. Listen for <code>hotel:view</code> and call <code>reloadRegister()</code> when <code>event.detail</code> is <code>dashboard</code>. Read the shared register in <code>reloadRegister()</code> and show a useful message in <code>#adminFeedback</code> if the data cannot be read. In <code>renderTable(visibleBookings)</code>, clone <code>#bookingRowTemplate</code> for every reservation, set <code>row.dataset.id</code> and fill each <code>data-field</code> cell as text. Clear the table body and hide the starter notice once rendering works.</p>
           <p><strong>Check.</strong> Submit a public request and reload the dashboard. The same guest, room, dates, party size and status should appear once.</p>
         </section>
 
@@ -90,7 +91,7 @@
 
         <section class="mb-4" aria-labelledby="login">
           <h2 class="h4" id="login">9. Add reception sign-in and sign-out</h2>
-          <p>In the <code>admin.js</code> login handler, use <code>staff</code> and <code>booking123</code> as the classroom credentials. Show errors for missing or incorrect values. On success set a flag in <code>sessionStorage</code> and open the dashboard. Check that flag on dashboard load. Sign out by removing the flag and returning to login. This is a classroom simulation of the interface.</p>
+          <p>In the <code>admin.js</code> login handler, use <code>staff</code> and <code>booking123</code> as the classroom credentials. Show errors for missing or incorrect values. On success set a flag in <code>sessionStorage</code> and set <code>location.hash</code> to <code>dashboard</code>. Complete <code>canOpenDashboard()</code> to check that flag. On sign-out, remove the flag and return to <code>#login</code>. This is a classroom simulation of the interface.</p>
           <p><strong>Check.</strong> After signing out, visit the dashboard directly. It should redirect to sign-in. Sign back in and verify that the reservations are still present.</p>
         </section>
 
@@ -102,9 +103,9 @@
 
         <section class="mb-4" aria-labelledby="finish">
           <h2 class="h4" id="finish">Final check</h2>
-          <p>Complete one full public-to-admin test. Send a request, sign in, confirm it, reload and verify that it has the same ID. Check both surfaces on a narrow screen. Try the public form with invalid data and the room catalogue with a missing JSON file.</p>
-          <p>For a two-tab extension, listen for a <code>storage</code> event in admin and reload the shared array when its key changes. The dashboard should then pick up a request from another tab without a manual reload.</p>
-          <p>Keep the public pages, the two admin pages, scripts, sample data and image files together when creating your ZIP.</p>
+          <p>Complete one full public-to-admin test. Send a request, sign in, confirm it, reload and verify that it has the same ID. Check both surfaces on a narrow screen. Try the public form with invalid data and the room catalogue with malformed JSON.</p>
+          <p>Test by reopening the same <code>index.html</code> from the same folder and browser profile. A new copy in a different folder can have its own browser storage.</p>
+          <p>Keep <code>index.html</code>, the scripts, sample data, images and <code>vendor</code> folder together when creating your ZIP.</p>
         </section>
       </div>
     </div>

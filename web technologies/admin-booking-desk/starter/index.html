@@ -5,35 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>Home | Cedar House Hotel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <script defer src="vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="vendor/jquery-3.7.1.min.js"></script>
+  <script defer src="js/bookings.js"></script>
+  <script defer src="js/csv.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/admin.js"></script>
+  <script defer src="js/navigation.js"></script>
 
 </head>
 <body class="bg-body-tertiary">
-  <a class="visually-hidden-focusable d-inline-block" href="#mainContent">Skip to content</a>
+  <button id="skipToContent" type="button" class="visually-hidden-focusable btn btn-light">Skip to content</button>
   <header id="siteTop" class="bg-success">
-    <!-- Shared Bootstrap navigation. Mark the current page with aria-current. -->
+    <!-- Shared Bootstrap navigation. The active view is marked by navigation.js. -->
     <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Main navigation">
       <div class="container">
-        <a class="navbar-brand fw-semibold" href="index.html">Cedar House Hotel</a>
+        <a class="navbar-brand fw-semibold" href="#home">Cedar House Hotel</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
           aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="siteNav">
           <ul class="navbar-nav ms-auto align-items-md-center">
-            <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-            <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
-            <li class="nav-item"><a class="nav-link" href="reservations.html">Reservations</a></li>
-            <li class="nav-item"><a class="nav-link" href="admin/admin-login.html">Staff sign-in</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#home" aria-current="page">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reservations">Reservations</a></li>
+            <li class="nav-item"><a class="nav-link" href="#login">Staff sign-in</a></li>
+            <li class="nav-item"><a class="nav-link" href="#dashboard">Reception dashboard</a></li>
+            <li class="nav-item" id="signOutItem" hidden><button id="signOut" class="btn btn-sm btn-outline-light ms-md-2" type="button">Sign out</button></li>
           </ul>
         </div>
       </div>
     </nav>
   </header>
 
-  <main class="container py-4 py-md-5" id="mainContent">
+  <main id="mainContent" tabindex="-1">
+  <!-- Home view -->
+  <section id="home" data-view class="container py-4 py-md-5" aria-labelledby="welcomeTitle">
     <!-- TODO: Personalise the hotel details and keep the navigation consistent. -->
     <section class="bg-white border rounded-3 overflow-hidden" aria-labelledby="welcomeTitle">
       <div class="row g-0 align-items-center">
@@ -42,8 +52,8 @@
           <h1 class="display-5 fw-semibold" id="welcomeTitle">Cedar House Hotel</h1>
           <p class="lead">A comfortable base near the old town for short breaks, business trips and family stays.</p>
           <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-success" href="reservations.html">Request a reservation</a>
-            <a class="btn btn-outline-secondary" href="rooms.html">View rooms</a>
+            <a class="btn btn-success" href="#reservations">Request a reservation</a>
+            <a class="btn btn-outline-secondary" href="#rooms">View rooms</a>
           </div>
         </div>
         <div class="col-lg-7">
@@ -54,16 +64,318 @@
       </div>
     </section>
     <section class="row g-3 mt-4" aria-label="Plan your stay">
-      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Rooms</h2><p>Compare the four room types and their nightly rates.</p><a href="rooms.html">Compare room options</a></div></div>
-      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Hotel facilities</h2><p>Find reception hours and facilities for your stay.</p><a href="about.html#facilities">See hotel facilities</a></div></div>
-      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Reservation requests</h2><p>Choose your dates and send a request to reception.</p><a href="reservations.html#bookingForm">Open the reservation form</a></div></div>
+      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Rooms</h2><p>Compare the four room types and their nightly rates.</p><a href="#rooms">Compare room options</a></div></div>
+      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Hotel facilities</h2><p>Find reception hours and facilities for your stay.</p><a href="#about">See hotel facilities</a></div></div>
+      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Reservation requests</h2><p>Choose your dates and send a request to reception.</p><a href="#reservations">Open the reservation form</a></div></div>
     </section>
+  </section>
+
+  <!-- About view -->
+  <section id="about" data-view class="container py-4 py-md-5" aria-labelledby="aboutTitle" hidden>
+    <!-- TODO: Personalise the hotel details and keep the navigation consistent. -->
+    <section class="row g-4 align-items-start" aria-labelledby="aboutTitle">
+      <div class="col-lg-7">
+        <h1 id="aboutTitle">About the hotel</h1>
+        <p class="lead">A small hotel for guests who want a quiet room and a straightforward arrival.</p>
+        <p>Cedar House Hotel is a fictional hotel. Its rooms suit solo guests, couples and families who want to explore the city on foot.</p>
+        <h2 class="h4 mt-4" id="facilities">Hotel facilities</h2>
+        <ul>
+          <li>Wi-Fi in guest rooms and common areas.</li>
+          <li>Breakfast served from 07:30 to 10:00.</li>
+          <li>Luggage storage at reception before check-in.</li>
+        </ul>
+        <h2 class="h4 mt-4">Arrival and departure</h2>
+        <p>Check-in starts at <strong>15:00</strong>. Check-out is by <strong>11:00</strong>. Contact reception in advance if you expect a late arrival.</p>
+        <p><a href="#rooms">Compare room capacities</a> before selecting your dates.</p>
+      </div>
+      <figure class="col-lg-5">
+        <img class="img-fluid rounded" src="assets/img/guest-room.jpg" alt="Guest room with a made bed next to a large window">
+        <figcaption class="small text-body-secondary mt-2">An example of the guest-room layout.</figcaption>
+      </figure>
+    </section>
+  </section>
+
+  <!-- Rooms view -->
+  <section id="rooms" data-view class="container py-4 py-md-5" aria-labelledby="roomsTitle" hidden>
+    <!-- TODO: Personalise the hotel details and keep the navigation consistent. -->
+    <section aria-labelledby="roomsTitle">
+      <h1 id="roomsTitle">Rooms and rates</h1>
+      <p class="lead">Find a room for your group and compare sample nightly rates.</p>
+
+      <!-- AJAX inserts one card per room in this row. -->
+      <p id="roomFeedback" role="status" class="mt-3"></p>
+      <div id="roomCards" class="row g-3"></div>
+      <button id="reloadRooms" class="btn btn-outline-success mt-3" type="button">Reload room list</button>
+
+      <template id="roomCardTemplate">
+        <article class="col-sm-6 col-lg-3">
+          <div class="card card-body h-100">
+            <h2 class="h5" data-room="name"></h2>
+            <p data-room="description"></p>
+            <p class="fw-semibold mt-auto mb-0" data-room="rate"></p>
+          </div>
+        </article>
+      </template>
+
+      <div class="row g-4 mt-3 align-items-start">
+        <section class="col-lg-7" aria-labelledby="comparisonTitle">
+          <h2 class="h4" id="comparisonTitle">Room comparison</h2>
+          <div class="table-responsive">
+            <table class="table table-striped bg-white">
+              <caption>Sample rates per night</caption>
+              <thead><tr><th scope="col">Room</th><th scope="col">Guests</th><th scope="col">Rate</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Single Room</th><td>1</td><td>165 RON</td></tr>
+              <tr><th scope="row">Double Room</th><td>2</td><td>230 RON</td></tr>
+              <tr><th scope="row">Twin Room</th><td>2</td><td>260 RON</td></tr>
+              <tr><th scope="row">Family Room</th><td>4</td><td>350 RON</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="btn btn-success" href="#reservations">Request a reservation</a>
+        </section>
+      </div>
+    </section>
+    <!-- Chrome can read this JSON from the HTML when opened as a local file. -->
+    <script type="application/json" id="roomData">
+[
+  {
+    "name": "Single Room",
+    "capacity": 1,
+    "rate": 165,
+    "description": "A compact room with a desk for one guest."
+  },
+  {
+    "name": "Double Room",
+    "capacity": 2,
+    "rate": 230,
+    "description": "A double bed and space for two guests."
+  },
+  {
+    "name": "Twin Room",
+    "capacity": 2,
+    "rate": 260,
+    "description": "Two separate beds for guests travelling together."
+  },
+  {
+    "name": "Family Room",
+    "capacity": 4,
+    "rate": 350,
+    "description": "Extra sleeping space for up to four guests."
+  }
+]
+    </script>
+  </section>
+
+  <!-- Reservations view -->
+  <section id="reservations" data-view class="container py-4 py-md-5" aria-labelledby="reservationTitle" hidden>
+    <!-- TODO: Personalise the hotel details and keep the navigation consistent. -->
+    <div class="row g-4">
+      <section class="col-lg-7" aria-labelledby="reservationTitle">
+        <div class="card card-body p-4">
+          <h1 class="h2" id="reservationTitle">Request a reservation</h1>
+          <p>A new request is saved for reception to review. Use fictitious details for this classroom demonstration.</p>
+          <div id="bookingFeedback" aria-live="polite"></div>
+
+          <!-- Both public and admin forms use the same field names. -->
+          <form id="publicBookingForm" class="row g-3" novalidate>
+              <div class="col-md-6">
+                <label for="publicGuestName" class="form-label">Guest name</label>
+                <input id="publicGuestName" name="guestName" class="form-control" type="text" required autocomplete="name">
+              </div>
+              <div class="col-md-6">
+                <label for="publicEmail" class="form-label">Email</label>
+                <input id="publicEmail" name="email" class="form-control" type="email" required autocomplete="email">
+              </div>
+              <div class="col-md-6">
+                <label for="publicRoomType" class="form-label">Room type</label>
+                <select id="publicRoomType" name="roomType" class="form-select" required>
+                  <option value="">Select a room</option>
+                  <option value="Single Room">Single Room</option>
+                  <option value="Double Room">Double Room</option>
+                  <option value="Twin Room">Twin Room</option>
+                  <option value="Family Room">Family Room</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="publicGuests" class="form-label">Guests</label>
+                <input id="publicGuests" name="guests" class="form-control" type="number" min="1" max="4" step="1" required>
+              </div>
+              <div class="col-md-6">
+                <label for="publicCheckIn" class="form-label">Check-in</label>
+                <input id="publicCheckIn" name="checkIn" class="form-control" type="date" required>
+              </div>
+              <div class="col-md-6">
+                <label for="publicCheckOut" class="form-label">Check-out</label>
+                <input id="publicCheckOut" name="checkOut" class="form-control" type="date" required>
+              </div>
+            <div class="col-12"><button class="btn btn-success" type="submit">Send reservation request</button></div>
+          </form>
+        </div>
+      </section>
+      <aside class="col-lg-5" aria-labelledby="nextTitle">
+        <h2 class="h4" id="nextTitle">What happens next</h2>
+        <ol>
+          <li>Choose a room and enter your dates.</li>
+          <li>Reception reviews the pending request.</li>
+          <li>Staff confirm or cancel the reservation in the dashboard.</li>
+        </ol>
+        <p><a href="#rooms">Check room capacity</a> before sending a request.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Reception sign-in view -->
+  <section id="login" data-view class="container-fluid px-3 px-xl-4 py-4 py-md-5" aria-labelledby="loginTitle" hidden>
+    <section class="card col-sm-8 col-md-6 col-lg-4 mx-auto" aria-labelledby="loginTitle">
+      <div class="card-body p-4">
+        <h1 class="h3" id="loginTitle">Reception sign-in</h1>
+        <p>Use the classroom credentials supplied in the guide.</p>
+        <p id="loginFeedback" class="alert alert-danger" role="alert" hidden></p>
+
+        <!-- Check classroom credentials in admin.js before opening the dashboard. -->
+        <form id="loginForm" novalidate>
+          <div class="mb-3"><label for="username" class="form-label">Username</label>
+            <input id="username" class="form-control" type="text" autocomplete="username" required></div>
+          <div class="mb-3"><label for="password" class="form-label">Password</label>
+            <input id="password" class="form-control" type="password" autocomplete="current-password" required></div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-success">Sign in</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </section>
+
+  <!-- Reservation dashboard view -->
+  <section id="dashboard" data-view class="container-fluid px-3 px-xl-4 py-4 py-md-5" aria-labelledby="dashboardTitle" hidden>
+    <h1 class="h2 mb-3" id="dashboardTitle">Reservation dashboard</h1>
+    <p id="starterNotice" class="alert alert-secondary">The row below is an example. Complete the tasks in <code>admin.js</code> to display actual reservations.</p>
+    <div id="adminFeedback" aria-live="polite"></div>
+
+    <!-- Calculate these three values from the full localStorage array. -->
+    <section class="mb-4" aria-labelledby="statsTitle">
+      <h2 class="h5" id="statsTitle">Reservation statistics</h2>
+      <div class="row g-3">
+        <div class="col-sm-4"><dl class="card card-body h-100 mb-0"><dt>Total reservations</dt><dd id="totalBookings" class="fs-4 mb-0">0</dd></dl></div>
+        <div class="col-sm-4"><dl class="card card-body h-100 mb-0"><dt>Confirmed reservations</dt><dd id="confirmedBookings" class="fs-4 mb-0">0</dd></dl></div>
+        <div class="col-sm-4"><dl class="card card-body h-100 mb-0"><dt>Upcoming reservations</dt><dd id="upcomingBookings" class="fs-4 mb-0">0</dd></dl></div>
+      </div>
+    </section>
+
+    <div class="row g-4">
+      <section class="col-md-4" aria-labelledby="formTitle">
+        <div class="card card-body h-100">
+          <h2 id="formTitle" class="h5">New reservation</h2>
+          <!-- The same form is used for creating and editing a reservation. -->
+          <form id="adminBookingForm" class="row g-3" novalidate>
+              <div class="col-12">
+                <label for="adminGuestName" class="form-label">Guest name</label>
+                <input id="adminGuestName" name="guestName" class="form-control" type="text" required autocomplete="name">
+              </div>
+              <div class="col-12">
+                <label for="adminEmail" class="form-label">Email</label>
+                <input id="adminEmail" name="email" class="form-control" type="email" required autocomplete="email">
+              </div>
+              <div class="col-12">
+                <label for="adminRoomType" class="form-label">Room type</label>
+                <select id="adminRoomType" name="roomType" class="form-select" required>
+                  <option value="">Select a room</option>
+                  <option value="Single Room">Single Room</option>
+                  <option value="Double Room">Double Room</option>
+                  <option value="Twin Room">Twin Room</option>
+                  <option value="Family Room">Family Room</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="adminGuests" class="form-label">Guests</label>
+                <input id="adminGuests" name="guests" class="form-control" type="number" min="1" max="4" step="1" required>
+              </div>
+              <div class="col-sm-6 col-md-12 col-xl-6">
+                <label for="adminCheckIn" class="form-label">Check-in</label>
+                <input id="adminCheckIn" name="checkIn" class="form-control" type="date" required>
+              </div>
+              <div class="col-sm-6 col-md-12 col-xl-6">
+                <label for="adminCheckOut" class="form-label">Check-out</label>
+                <input id="adminCheckOut" name="checkOut" class="form-control" type="date" required>
+              </div>
+              <div class="col-12">
+                <label for="adminStatus" class="form-label">Status</label>
+                <select id="adminStatus" name="status" class="form-select" required>
+                  <option value="Pending">Pending</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+            <div class="col-12 d-flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-success">Save reservation</button>
+              <button type="reset" class="btn btn-outline-secondary">Clear form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="col-md-8" aria-labelledby="tableTitle">
+        <div class="card card-body h-100">
+          <h2 id="tableTitle" class="h5">Reservations</h2>
+          <div class="row g-3 mb-3">
+            <div class="col-sm-7"><label for="searchInput" class="form-label">Search by guest or email</label>
+              <input id="searchInput" class="form-control" type="search"></div>
+            <div class="col-sm-5"><label for="statusFilter" class="form-label">Filter by status</label>
+              <select id="statusFilter" class="form-select">
+                <option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Cancelled</option>
+              </select></div>
+          </div>
+          <div class="table-responsive" role="region" aria-label="Reservations table" tabindex="0">
+            <table class="table table-sm table-striped align-middle small">
+              <caption class="visually-hidden">Saved reservations</caption>
+              <thead><tr><th scope="col">Guest</th><th scope="col">Email</th><th scope="col">Room</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Guests</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="bookingRows">
+                <!-- Replace the example row when renderTable runs. -->
+                <tr><td>Jordan Lee</td><td>jordan@example.com</td><td>Double Room</td><td>2027-01-18</td><td>2027-01-20</td><td>2</td><td>Pending</td><td><button class="btn btn-sm btn-outline-secondary" type="button" disabled>Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="emptyMessage" class="text-body-secondary mb-0" aria-live="polite" hidden></p>
+        </div>
+      </section>
+    </div>
+
+    <template id="bookingRowTemplate">
+      <tr>
+        <td data-field="guestName"></td>
+        <td data-field="email"></td>
+        <td data-field="roomType"></td>
+        <td data-field="checkIn" class="text-nowrap"></td>
+        <td data-field="checkOut" class="text-nowrap"></td>
+        <td data-field="guests" class="text-nowrap"></td>
+        <td data-field="status"></td>
+        <td class="text-nowrap">
+          <button type="button" class="edit-booking btn btn-sm btn-outline-secondary">Edit</button>
+          <button type="button" class="delete-booking btn btn-sm btn-outline-danger">Delete</button>
+        </td>
+      </tr>
+    </template>
+
+    <section class="card card-body mt-4" aria-labelledby="csvTitle">
+      <h2 id="csvTitle" class="h5">CSV import and export</h2>
+      <label for="csvText" class="form-label">CSV data</label>
+      <textarea id="csvText" class="form-control font-monospace mb-2" rows="5"
+        aria-describedby="csvHelp" spellcheck="false"></textarea>
+      <p id="csvHelp" class="form-text">Export includes all reservations. Import appends valid rows with new IDs.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <button id="exportCsv" class="btn btn-outline-success" type="button">Export CSV</button>
+        <button id="importCsv" class="btn btn-outline-success" type="button">Import CSV</button>
+      </div>
+      <p id="csvFeedback" class="mt-2 mb-0" role="status"></p>
+    </section>
+  </section>
   </main>
 
   <footer class="bg-white border-top">
     <div class="container py-3 d-flex flex-wrap justify-content-between gap-2">
       <span>Cedar House Hotel</span>
-      <a href="#siteTop">Back to top</a>
+      <button id="backToTop" type="button" class="btn btn-link p-0">Back to top</button>
     </div>
   </footer>
 </body>

@@ -3,23 +3,27 @@
   Complete reception sign-in, the reservation dashboard and CSV.
 */
 
+const sessionKey = "wt-bi3-cedar-hotel-staff";
+
+// TODO (Step 9): Return true only if the session flag is present.
+// The starter opens the dashboard so students can test Steps 5 to 8.
+function canOpenDashboard() {
+  return true;
+}
+
 $(function () {
-  const sessionKey = "wt-bi3-cedar-hotel-staff";
   const $login = $("#loginForm");
 
   if ($login.length) {
     $login.on("submit", function (event) {
       event.preventDefault();
       // TODO (Step 9): Check the fields and classroom credentials.
-      // Set a sessionStorage flag when the credentials match and redirect.
+      // Set a sessionStorage flag and open #dashboard when the credentials match.
       $("#loginFeedback").text("Complete Step 9 to enable sign-in.").prop("hidden", false);
     });
-    return;
   }
 
-  // TODO (Step 9): Open the login page when the session flag is missing.
-
-  const form = document.getElementById("bookingForm");
+  const form = document.getElementById("adminBookingForm");
   const $rows = $("#bookingRows");
   const $search = $("#searchInput");
   const $status = $("#statusFilter");
@@ -62,7 +66,7 @@ $(function () {
   });
 
   // TODO (Steps 5 to 9): Bind row actions with delegation, reset, filters and sign out.
-  // Call reloadRegister when the page opens. For two tabs, listen for a storage event.
+  // Listen for the hotel:view event and reload the register for the dashboard view.
   $("#exportCsv").on("click", exportCsv);
   $("#importCsv").on("click", importCsv);
 });
