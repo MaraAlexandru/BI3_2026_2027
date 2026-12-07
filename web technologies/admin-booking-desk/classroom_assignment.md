@@ -1,0 +1,33 @@
+# Hotel Website and Reservation Desk
+
+Build a small hotel website and its reception dashboard using the supplied Bootstrap starter. Personalise the hotel name and presentation text. Keep the four public pages and the two reception pages connected. Follow the English Student Implementation Guide. Use fictitious guest details.
+
+## Requirements
+
+- Present the hotel on Home, About and Rooms. Keep the navigation consistent and load the room catalogue from a local JSON file with jQuery AJAX. Show an error if loading fails.
+- Validate the public reservation form. Save valid requests as Pending in a shared localStorage array. Display a success message in the public page.
+- Show those requests in the reception dashboard. Add, edit, confirm, cancel and delete reservations. Keep the same ID when editing and ask for confirmation before deleting.
+- Combine live search with the status filter. Display the total, confirmed and upcoming counts from the full register.
+- Implement classroom sign-in and sign-out. Use sessionStorage for the staff session.
+- Export the saved register as CSV. Import valid rows, skip invalid rows, show both counts and handle malformed input.
+
+## Grading (10 points)
+
+- Default point, 1 p
+- Connected public and reception interfaces with personalised content, 1 p
+- Public form validation and shared localStorage workflow, 2 p
+- Dashboard CRUD and persistent updates, 2 p
+- Combined search, status filter and three statistics, 1 p
+- Classroom sign-in and sign-out, 1 p
+- CSV import and export with error handling, 1 p
+- Room catalogue AJAX with error feedback, 1 p
+
+Partial credit is available for working features.
+
+## Submission
+
+Upload one ZIP containing the HTML, JavaScript, JSON, sample data and image files required by your project. Keep the folder structure. Test the public site and the dashboard on the same localhost address and port.
+
+Filename format `Lastname_Firstname_SpecialtyYear_Discipline_HOTELBOOKING.zip`
+
+Example `Popescu_Andrei_BI3_WT_HOTELBOOKING.zip`

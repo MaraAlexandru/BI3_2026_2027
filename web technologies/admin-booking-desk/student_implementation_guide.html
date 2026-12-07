@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Student Implementation Guide | Hotel Booking Lab</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary">
+  <header class="bg-dark text-white">
+    <div class="container py-4">
+      <h1 class="h2">Student Implementation Guide</h1>
+      <p class="mb-0">Cedar House Hotel · Web Technologies · BI III</p>
+    </div>
+  </header>
+  <main class="container py-4">
+    <div class="row">
+      <div class="col-lg-9">
+        <section class="mb-4" aria-labelledby="start">
+          <h2 class="h4" id="start">Start here</h2>
+          <p>Cedar House Hotel has four public pages and a reception area. After a guest sends a request, reception should see the same reservation as <code>Pending</code>. Staff can then confirm, edit or cancel it.</p>
+          <p>Keep the starter folder structure and serve it through <code>localhost</code>. Use the exact same host and port for both areas. Open <strong>Console</strong>, <strong>Network</strong> and <strong>Application → Local Storage</strong> in DevTools. Enter fictitious guest data.</p>
+          <p><a class="btn btn-success" href="starter/index.html">Open the public starter</a> <a class="btn btn-outline-secondary" href="starter/admin/admin-dashboard.html">Open the dashboard starter</a></p>
+          <p>Personalise the hotel name and the presentation text. Keep the four public links, their current-page highlight and the staff sign-in link. Use the supplied Bootstrap layout and sample photographs or replace the photos with free images and meaningful alt text.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="storage">
+          <h2 class="h4" id="storage">1. Share the reservation array</h2>
+          <p>Complete <code>loadBookings()</code> and <code>saveBookings()</code> in <code>js/bookings.js</code>. Both the public form and the dashboard load this file. Keep one key and one array of objects. Use <code>localStorage.getItem()</code>, <code>JSON.parse()</code>, <code>JSON.stringify()</code> and <code>localStorage.setItem()</code>. A missing key returns <code>[]</code>. Invalid JSON or a value that is not an array should produce a message in the page that called the function. Keep that value until the user decides to clear it.</p>
+          <pre class="bg-white border rounded p-3"><code>[
+  {
+    "id": "test-1",
+    "guestName": "Jordan Lee",
+    "email": "jordan@example.com",
+    "roomType": "Double Room",
+    "checkIn": "2027-01-18",
+    "checkOut": "2027-01-20",
+    "guests": 2,
+    "status": "Pending"
+  }
+]</code></pre>
+          <p><strong>Check.</strong> Copy this example array to <code>wt-bi3-cedar-hotel-reservations</code> in DevTools. You will render it after implementing Step 5. Try putting a malformed value in that key, then remove the test value.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="validation">
+          <h2 class="h4" id="validation">2. Write shared validation</h2>
+          <p>In <code>readBookingForm(form, status)</code>, collect the matching fields by name. Trim the guest name and email and use <code>valueAsNumber</code> for the guest count. Keep the two dates in <code>YYYY-MM-DD</code> format. Return the passed status.</p>
+          <p>In <code>validateBooking(booking)</code>, check the name and email, room type, both dates, and guest count. Check-out must come after check-in. The guest count must be a positive whole number within <code>roomCapacity</code>. Reject unknown statuses. Return one helpful error message, or an empty string when the object passes. The admin CSV import will reuse these rules.</p>
+          <p><strong>Check.</strong> Plan one valid room request and three invalid variants, such as a bad email, reversed dates and three guests in a Double Room. Run those cases when you connect the form in Step 3.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="public-form">
+          <h2 class="h4" id="public-form">3. Connect the public reservation form</h2>
+          <p>Open <code>reservations.html</code>. In <code>js/main.js</code>, keep <code>event.preventDefault()</code> and run the shared form and validation functions with status <code>Pending</code>. If validation fails, show a Bootstrap message in <code>#bookingFeedback</code>. Use jQuery to update the message.</p>
+          <p>Generate an ID with <code>crypto.randomUUID()</code> on localhost. Load the latest array, append the object and save it inside <code>try...catch</code>. Show success and reset the form after the write succeeds. Report a save or parsing error in the same feedback area.</p>
+          <p><strong>Check.</strong> Verify that the three invalid requests do not create rows. Submit one valid request, reload and inspect the JSON in DevTools. Check that the ID and <code>Pending</code> status are present.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="ajax">
+          <h2 class="h4" id="ajax">4. Load the catalogue with jQuery AJAX</h2>
+          <p>Open <code>rooms.html</code>. Finish <code>loadRooms()</code> with <code>$.getJSON("data/rooms.json")</code>. Use <code>.done()</code> to render the rooms and <code>.fail()</code> to show an error in <code>#roomFeedback</code>. Call the function when Rooms opens and when the user clicks <strong>Reload room list</strong>.</p>
+          <p>In <code>renderRooms(rooms)</code>, clone <code>#roomCardTemplate</code> and fill the room name, description, capacity and rate as text. Clear the container first to avoid duplicate cards.</p>
+          <p><strong>Check.</strong> Inspect the JSON request in Network. Temporarily change its path to a missing file and check the error message. Restore the path and reload the catalogue.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="table">
+          <h2 class="h4" id="table">5. Display requests at reception</h2>
+          <p>Open the dashboard directly while implementing this step. Read the shared register in <code>reloadRegister()</code> and show a useful message in <code>#adminFeedback</code> if the data cannot be read. In <code>renderTable(visibleBookings)</code>, clone <code>#bookingRowTemplate</code> for every reservation, set <code>row.dataset.id</code> and fill each <code>data-field</code> cell as text. Clear the table body and hide the starter notice once rendering works.</p>
+          <p><strong>Check.</strong> Submit a public request and reload the dashboard. The same guest, room, dates, party size and status should appear once.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="crud">
+          <h2 class="h4" id="crud">6. Add, edit and delete in the dashboard</h2>
+          <p>Use the shared validator on admin submit. Use a new ID when adding. For edits, load the reservation into the form, keep its ID in <code>editingId</code> and change the matching entry. Read the latest array before saving. For deletion, ask for confirmation, then remove the matching ID and save. Use delegated jQuery click handlers for the two row actions. On form reset, clear the edit state.</p>
+          <p><strong>Check.</strong> Change a public request from <code>Pending</code> to <code>Confirmed</code> and reload. The ID and row count should stay the same. Add a second reservation in admin, cancel its first deletion, then confirm the deletion and verify it after reload.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="filters">
+          <h2 class="h4" id="filters">7. Combine search and status</h2>
+          <p>In <code>getVisibleBookings()</code>, use <code>.val()</code> to read both controls. Match a trimmed, lowercased search by guest or email <strong>and</strong> the selected status. Bind the search <code>input</code> and filter <code>change</code> events with jQuery. Render the result without overwriting the full array. Reapply both filters after an edit or deletion.</p>
+          <p><strong>Check.</strong> Search for two matching guests with different statuses. Select one status and verify that the table shows just the matching reservation. Clear both filters and check that all reservations return.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="stats">
+          <h2 class="h4" id="stats">8. Calculate the three statistics</h2>
+          <p>Use the full register for total, confirmed and upcoming reservations. Upcoming means a check-in today or later with a status other than <code>Cancelled</code>. Complete <code>localDate()</code> with <code>new Date()</code> and format the date as <code>YYYY-MM-DD</code>. Update the three cards after a load or change to the register.</p>
+          <p><strong>Check.</strong> Cancel an upcoming reservation. The total stays the same and the upcoming count drops. A status filter does not change any count.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="login">
+          <h2 class="h4" id="login">9. Add reception sign-in and sign-out</h2>
+          <p>In the <code>admin.js</code> login handler, use <code>staff</code> and <code>booking123</code> as the classroom credentials. Show errors for missing or incorrect values. On success set a flag in <code>sessionStorage</code> and open the dashboard. Check that flag on dashboard load. Sign out by removing the flag and returning to login. This is a classroom simulation of the interface.</p>
+          <p><strong>Check.</strong> After signing out, visit the dashboard directly. It should redirect to sign-in. Sign back in and verify that the reservations are still present.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="csv">
+          <h2 class="h4" id="csv">10. Export and import CSV</h2>
+          <p>Use the supplied <code>csv.js</code> helper. Export the entire array to <code>#csvText</code> using <code>bookingColumns</code> as the header. Show the exported count. For import, check the header before processing rows. Convert the guest count to a number, skip invalid rows and assign new IDs to accepted rows. Append valid rows to the latest array. Show imported and skipped counts, and handle malformed CSV with <code>try...catch</code>.</p>
+          <p><strong>Check.</strong> Paste the <a href="starter/data/sample-bookings.csv" download>sample CSV</a> into the textarea. Expect two imported records and one skipped row. An invalid header or unclosed quote must leave the saved reservations intact.</p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="finish">
+          <h2 class="h4" id="finish">Final check</h2>
+          <p>Complete one full public-to-admin test. Send a request, sign in, confirm it, reload and verify that it has the same ID. Check both surfaces on a narrow screen. Try the public form with invalid data and the room catalogue with a missing JSON file.</p>
+          <p>For a two-tab extension, listen for a <code>storage</code> event in admin and reload the shared array when its key changes. The dashboard should then pick up a request from another tab without a manual reload.</p>
+          <p>Keep the public pages, the two admin pages, scripts, sample data and image files together when creating your ZIP.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="container pb-4 text-body-secondary small">Web Technologies · BI III</footer>
+</body>
+</html>

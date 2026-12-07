@@ -1,0 +1,4 @@
+id,guestName,email,roomType,checkIn,checkOut,guests,status
+example-1,"Morgan, West",morgan@example.com,Double Room,2027-01-18,2027-01-20,2,Confirmed
+example-2,"Riley ""Ray"" Fox",riley@example.com,Family Room,2027-01-19,2027-01-20,3,Pending
+example-3,Invalid Guest,wrong-email,Single Room,2027-01-22,2027-01-20,3,Pending

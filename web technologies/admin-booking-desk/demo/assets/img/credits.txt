@@ -1,0 +1,3 @@
+lobby.jpg: Thuyen Vu (Pexels) https://www.pexels.com/photo/view-of-room-322719/
+double-room.jpg: Cihad YILDIZ (Pexels) https://www.pexels.com/photo/modern-hotel-room-with-cozy-decor-and-double-bed-40665020/
+guest-room.jpg: Amelia Hallsworth (Pexels) https://www.pexels.com/photo/bed-and-pillows-in-a-hotel-room-5461582/

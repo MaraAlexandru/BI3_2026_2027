@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Home | Cedar House Hotel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body class="bg-body-tertiary">
+  <a class="visually-hidden-focusable d-inline-block" href="#mainContent">Skip to content</a>
+  <header id="siteTop" class="bg-success">
+    <!-- Shared Bootstrap navigation. Mark the current page with aria-current. -->
+    <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="index.html">Cedar House Hotel</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+          aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="siteNav">
+          <ul class="navbar-nav ms-auto align-items-md-center">
+            <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+            <li class="nav-item"><a class="nav-link" href="reservations.html">Reservations</a></li>
+            <li class="nav-item"><a class="nav-link" href="admin/admin-login.html">Staff sign-in</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4 py-md-5" id="mainContent">
+    <!-- TODO: Personalise the hotel details and keep the navigation consistent. -->
+    <section class="bg-white border rounded-3 overflow-hidden" aria-labelledby="welcomeTitle">
+      <div class="row g-0 align-items-center">
+        <div class="col-lg-5 p-4 p-md-5">
+          <p class="text-body-secondary mb-2">Independent city hotel</p>
+          <h1 class="display-5 fw-semibold" id="welcomeTitle">Cedar House Hotel</h1>
+          <p class="lead">A comfortable base near the old town for short breaks, business trips and family stays.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-success" href="reservations.html">Request a reservation</a>
+            <a class="btn btn-outline-secondary" href="rooms.html">View rooms</a>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="ratio ratio-16x9">
+            <img class="object-fit-cover" src="assets/img/lobby.jpg" alt="Hotel lobby with sofas and warm lighting">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="row g-3 mt-4" aria-label="Plan your stay">
+      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Rooms</h2><p>Compare the four room types and their nightly rates.</p><a href="rooms.html">Compare room options</a></div></div>
+      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Hotel facilities</h2><p>Find reception hours and facilities for your stay.</p><a href="about.html#facilities">See hotel facilities</a></div></div>
+      <div class="col-md-4"><div class="card card-body h-100"><h2 class="h5">Reservation requests</h2><p>Choose your dates and send a request to reception.</p><a href="reservations.html#bookingForm">Open the reservation form</a></div></div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-top">
+    <div class="container py-3 d-flex flex-wrap justify-content-between gap-2">
+      <span>Cedar House Hotel</span>
+      <a href="#siteTop">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

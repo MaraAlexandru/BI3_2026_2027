@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Single Room",
+    "capacity": 1,
+    "rate": 165,
+    "description": "A compact room with a desk for one guest."
+  },
+  {
+    "name": "Double Room",
+    "capacity": 2,
+    "rate": 230,
+    "description": "A double bed and space for two guests."
+  },
+  {
+    "name": "Twin Room",
+    "capacity": 2,
+    "rate": 260,
+    "description": "Two separate beds for guests travelling together."
+  },
+  {
+    "name": "Family Room",
+    "capacity": 4,
+    "rate": 350,
+    "description": "Extra sleeping space for up to four guests."
+  }
+]
